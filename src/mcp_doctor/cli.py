@@ -83,7 +83,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         try:
             severity_overrides = load_severity_overrides(cwd)
         except SeverityConfigError as exc:
-            parser.error(str(exc))\n        report: dict[str, Any] = analyze_servers(
+            parser.error(str(exc))
+        report: dict[str, Any] = analyze_servers(
             servers,
             probe=not args.no_probe,
             timeout_ms=args.timeout_ms,
