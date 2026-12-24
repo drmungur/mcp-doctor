@@ -105,6 +105,11 @@ export async function analyzeServers(
 	findings.length = 0;
 	findings.push(...filteredFindings);
 	servers.forEach((server, index) => { server.findings = filteredByServer[index]; });
+	const filteredFindings = applySeverityOverrides(findings, severityOverrides);
+	const filteredByServer = servers.map((server) => applySeverityOverrides(server.findings, severityOverrides));
+	findings.length = 0;
+	findings.push(...filteredFindings);
+	servers.forEach((server, index) => { server.findings = filteredByServer[index]; });
 	const totalTokens = servers.reduce((sum, server) => sum + (server.tokens || 0), 0);
 	const totalTools = servers.reduce((sum, server) => sum + server.toolCount, 0);
 	const count = (severity) => findings.filter((finding) => finding.severity === severity).length;
