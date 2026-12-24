@@ -1,7 +1,7 @@
 /** Analyze configured MCP servers and produce a JSON-safe report. */
 import { publicServer } from './config.mjs';
 import { probeServer } from './probe.mjs';
-import { scanTools, scanToolShadowing } from './security.mjs';
+import { scanTools, scanToolShadowing, RULE_SEVERITIES } from './security.mjs';
 import { toolTokens } from './tokens.mjs';
 import { applySeverityOverrides } from './overrides.mjs';
 
@@ -100,6 +100,11 @@ export async function analyzeServers(
 			}
 		}
 	}
+	const filteredFindings = applySeverityOverrides(findings, severityOverrides);
+	const filteredByServer = servers.map((server) => applySeverityOverrides(server.findings, severityOverrides));
+	findings.length = 0;
+	findings.push(...filteredFindings);
+	servers.forEach((server, index) => { server.findings = filteredByServer[index]; });
 	const filteredFindings = applySeverityOverrides(findings, severityOverrides);
 	const filteredByServer = servers.map((server) => applySeverityOverrides(server.findings, severityOverrides));
 	findings.length = 0;
