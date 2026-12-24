@@ -18,7 +18,7 @@ export function loadSeverityOverrides(cwd) {
 	if (!data || typeof data !== 'object' || Array.isArray(data)) {
 		throw new Error(`${file}: top-level value must be a JSON object`);
 	}
-	const rules = data.rules ?? {};
+	const rules = Object.hasOwn(data, 'rules') ? data.rules : {};
 	if (!rules || typeof rules !== 'object' || Array.isArray(rules)) {
 		throw new Error(`${file}: 'rules' must be a JSON object`);
 	}
