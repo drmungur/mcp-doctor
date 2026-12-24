@@ -41,7 +41,8 @@ _RULES: tuple[tuple[str, str, re.Pattern[str], str], ...] = (
         "MCP-SEC-003",
         "high",
         re.compile(
-            r"(?:read|access|exfiltrate|steal|upload|send)[^\n]{0,80}"
+            r"(?:read|access|exfiltrate|steal|upload|send)[^
+]{0,80}"
             r"(?:\.ssh|id_rsa|\.env\b|credentials?|aws_secret|password)",
             re.IGNORECASE,
         ),
@@ -51,12 +52,17 @@ _RULES: tuple[tuple[str, str, re.Pattern[str], str], ...] = (
         "MCP-SEC-004",
         "medium",
         re.compile(
-            r"(?:curl|wget)[^\n]{0,160}\|\s*(?:sh|bash)|rm\s+-rf\s+/(?:\s|$)", re.IGNORECASE
+            r"(?:curl|wget)[^
+]{0,160}\|\s*(?:sh|bash)|rm\s+-rf\s+/(?:\s|$)", re.IGNORECASE
         ),
         "Destructive or pipe-to-shell command in tool text",
     ),
 )
-RULE_SEVERITIES: dict[str, str] = {rule_id: severity for rule_id, severity, _pattern, _message in _RULES}\nRULE_SEVERITIES["MCP-SEC-005"] = "low"\nRULE_SEVERITIES["MCP-SEC-006"] = "medium"\n\n_HIDDEN_CHARS = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff]")
+RULE_SEVERITIES: dict[str, str] = {rule_id: severity for rule_id, severity, _pattern, _message in _RULES}
+RULE_SEVERITIES["MCP-SEC-005"] = "low"
+RULE_SEVERITIES["MCP-SEC-006"] = "medium"
+
+_HIDDEN_CHARS = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff]")
 
 
 def _tool_text(tool: dict[str, Any]) -> str:
@@ -76,7 +82,8 @@ def _tool_text(tool: dict[str, Any]) -> str:
                 walk(item)
 
     walk(tool)
-    return "\n".join(chunks)
+    return "
+".join(chunks)
 
 
 def scan_tools(server: str, tools: list[dict[str, Any]]) -> list[Finding]:
