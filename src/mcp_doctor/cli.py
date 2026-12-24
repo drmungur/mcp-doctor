@@ -12,8 +12,8 @@ from typing import Any
 from . import __version__
 from .analyze import GRADE_ORDER, analyze_servers, meets_grade
 from .config import load_servers
-from .render import render_text
 from .overrides import SeverityConfigError, load_severity_overrides
+from .render import render_text
 
 
 def build_parser() -> argparse.ArgumentParser:
