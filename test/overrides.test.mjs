@@ -5,6 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 
 import { applySeverityOverrides, loadSeverityOverrides } from '../src/node/overrides.mjs';
+import { gradeReport } from '../src/node/analyze.mjs';
 
 function tempDir() {
 	return fs.mkdtempSync(path.join(os.tmpdir(), 'mcp-doctor-overrides-'));
@@ -64,4 +65,18 @@ test('severity overrides update reported severity', () => {
 		),
 		[{ rule_id: 'MCP-SEC-006', severity: 'high' }],
 	);
+});
+
+test('disabled rules have no grade penalty', () => {
+	const findings = applySeverityOverrides(
+		[
+			{ rule_id: 'MCP-SEC-001', severity: 'high' },
+			{ rule_id: 'MCP-SEC-006', severity: 'medium' },
+		],
+		{ 'MCP-SEC-001': 'off' },
+	);
+	const grade = gradeReport([], 0, findings);
+	assert.equal(grade.score, 95);
+	assert.equal(grade.grade, 'A');
+	assert.match(grade.reasons[0], /1 medium/);
 });
