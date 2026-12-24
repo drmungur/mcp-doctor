@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import { performance } from 'node:perf_hooks';
 
 export const PROTOCOL_VERSION = '2024-11-05';
-const CLIENT_INFO = { name: 'mcp-doctor', version: '0.1.0' };
+const CLIENT_INFO = { name: 'mcp-doctor', version: '0.1.1' };
 
 export class ProbeError extends Error {}
 

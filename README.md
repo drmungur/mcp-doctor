@@ -14,15 +14,15 @@ Node (`npx`) and Python (`uvx`) implementations ship the same checks and JSON sc
 Requires Node.js 18+ for the npm package, or Python 3.11+ for the PyPI package.
 
 ~~~bash
-# Node (from this GitHub repository)
-npx --yes github:oskerine/mcp-doctor
-
-# Python (from this GitHub repository)
-uvx --from git+https://github.com/oskerine/mcp-doctor mcp-doctor
-
-# after a package release
+# Node
 npx --yes @oskerine/mcp-doctor
+
+# Python
 uvx --from oskerine-mcp-doctor mcp-doctor
+
+# from this GitHub repository
+npx --yes github:oskerine/mcp-doctor
+uvx --from git+https://github.com/oskerine/mcp-doctor mcp-doctor
 ~~~
 
 It auto-discovers project configs in the current directory and user configs in your home directory. Pass `--config PATH` (repeatable) to audit one file or directory only.

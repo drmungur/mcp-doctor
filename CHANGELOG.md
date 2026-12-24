@@ -8,6 +8,10 @@
 - Skip `"disabled": true` servers without reporting them as invalid, and discover Claude Desktop configs.
 - Score `MCP-SEC-005` tool-name collisions as low, because clients namespace tools by server.
 
+## 0.1.1 (2026-12-24)
+
+- Exclude Python bytecode (`__pycache__`, `*.pyc`) from the npm package.
+
 ## 0.1.0 (2026-12-24)
 
 First release.

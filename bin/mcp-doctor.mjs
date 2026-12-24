@@ -6,7 +6,7 @@ import { analyzeServers, GRADE_ORDER, meetsGrade } from '../src/node/analyze.mjs
 import { loadServers } from '../src/node/config.mjs';
 import { renderText } from '../src/node/render.mjs';
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 const USAGE = `Usage: mcp-doctor [scan] [options]
 
 Audit local MCP server configs for context-token cost, suspicious tool

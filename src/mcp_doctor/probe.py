@@ -18,7 +18,7 @@ from typing import Any
 from .config import ServerConfig
 
 PROTOCOL_VERSION = "2024-11-05"
-CLIENT_INFO = {"name": "mcp-doctor", "version": "0.1.0"}
+CLIENT_INFO = {"name": "mcp-doctor", "version": "0.1.1"}
 
 
 class ProbeError(Exception):
