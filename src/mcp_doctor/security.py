@@ -56,7 +56,9 @@ _RULES: tuple[tuple[str, str, re.Pattern[str], str], ...] = (
         "Destructive or pipe-to-shell command in tool text",
     ),
 )
-RULE_SEVERITIES: dict[str, str] = {rule_id: severity for rule_id, severity, _pattern, _message in _RULES}
+RULE_SEVERITIES: dict[str, str] = {
+    rule_id: severity for rule_id, severity, _pattern, _message in _RULES
+}
 RULE_SEVERITIES["MCP-SEC-005"] = "low"
 RULE_SEVERITIES["MCP-SEC-006"] = "medium"
 
