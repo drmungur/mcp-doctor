@@ -113,7 +113,7 @@ A: 90+, B: 80+, C: 70+, D: 60+, otherwise F. Use `--min-grade B` as a CI gate.
 
 ## Per-rule severity overrides
 
-Create a `.mcp-doctor.json` file in the directory where you run `mcp-doctor` to customize individual security-rule severities:
+Create a `.mcp-doctor.json` file in the project directory selected by `--cwd` (the current working directory by default) to customize individual security-rule severities:
 
 ~~~json
 {
