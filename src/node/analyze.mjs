@@ -2,7 +2,7 @@
 import { publicServer } from './config.mjs';
 import { probeServer } from './probe.mjs';
 import { scanTools, scanToolShadowing } from './security.mjs';
-import { toolTokens } from './tokens.mjs';
+import { toolTokens } from './tokens.mjs';\nimport { applySeverityOverrides } from './overrides.mjs';
 
 export const GRADE_ORDER = ['A', 'B', 'C', 'D', 'F'];
 const THRESHOLDS = [
@@ -82,7 +82,7 @@ async function serverResult(cfg, probe, timeoutMs) {
 
 export async function analyzeServers(
 	configs,
-	{ probe = true, timeoutMs = 3000, warnings = [], files = [] } = {},
+	{ probe = true, timeoutMs = 3000, warnings = [], files = [], severityOverrides = {} } = {},
 ) {
 	const servers = [];
 	for (const cfg of configs) servers.push(await serverResult(cfg, probe, timeoutMs));
