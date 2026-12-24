@@ -1,6 +1,8 @@
 # mcp-doctor
 
 [![CI](https://github.com/oskerine/mcp-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/oskerine/mcp-doctor/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/%40oskerine%2Fmcp-doctor)](https://www.npmjs.com/package/@oskerine/mcp-doctor)
+[![PyPI](https://img.shields.io/pypi/v/oskerine-mcp-doctor)](https://pypi.org/project/oskerine-mcp-doctor/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Audit local MCP servers in one command:** see how many context tokens every tool schema costs before your first prompt, which tool descriptions look like prompt injection or tool shadowing, which servers are slow or broken, and get an A–F score.
@@ -8,6 +10,10 @@
 Node (`npx`) and Python (`uvx`) implementations ship the same checks and JSON schema. No API keys, accounts or telemetry.
 
 ![mcp-doctor terminal output for the bundled sample config](docs/demo.svg)
+
+## How this differs from other mcp-doctor projects
+
+mcp-doctor focuses on **local, zero-telemetry auditing of MCP tool schemas**, combining static analysis of your configs with a runtime probe of the configured servers. It measures the context-token overhead of each server and each tool before your first prompt, summarizes the result as an **A–F health grade**, and flags suspicious prompt-injection and tool-shadowing descriptions. Configs are read and servers are probed on your machine; no data is sent to any external service, and no API keys or accounts are required.
 
 ## Quick start
 
