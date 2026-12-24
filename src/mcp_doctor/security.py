@@ -56,7 +56,7 @@ _RULES: tuple[tuple[str, str, re.Pattern[str], str], ...] = (
         "Destructive or pipe-to-shell command in tool text",
     ),
 )
-_HIDDEN_CHARS = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff]")
+RULE_SEVERITIES: dict[str, str] = {rule_id: severity for rule_id, severity, _pattern, _message in _RULES}\nRULE_SEVERITIES["MCP-SEC-005"] = "low"\nRULE_SEVERITIES["MCP-SEC-006"] = "medium"\n\n_HIDDEN_CHARS = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff]")
 
 
 def _tool_text(tool: dict[str, Any]) -> str:
