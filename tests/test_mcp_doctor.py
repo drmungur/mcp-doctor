@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import json
 import sys
-
-import pytest
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
+
+import pytest
 
 from mcp_doctor.analyze import analyze_servers, grade_report, meets_grade
 from mcp_doctor.cli import main
