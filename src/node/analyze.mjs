@@ -2,7 +2,8 @@
 import { publicServer } from './config.mjs';
 import { probeServer } from './probe.mjs';
 import { scanTools, scanToolShadowing } from './security.mjs';
-import { toolTokens } from './tokens.mjs';\nimport { applySeverityOverrides } from './overrides.mjs';
+import { toolTokens } from './tokens.mjs';
+import { applySeverityOverrides } from './overrides.mjs';
 
 export const GRADE_ORDER = ['A', 'B', 'C', 'D', 'F'];
 const THRESHOLDS = [
@@ -99,6 +100,10 @@ export async function analyzeServers(
 			}
 		}
 	}
+	const effectiveFindings = applySeverityOverrides(findings, severityOverrides);
+	for (const server of servers) server.findings = applySeverityOverrides(server.findings, severityOverrides);
+	findings.length = 0;
+	findings.push(...effectiveFindings);
 	const totalTokens = servers.reduce((sum, server) => sum + (server.tokens || 0), 0);
 	const totalTools = servers.reduce((sum, server) => sum + server.toolCount, 0);
 	const count = (severity) => findings.filter((finding) => finding.severity === severity).length;
