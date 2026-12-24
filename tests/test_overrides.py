@@ -5,8 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from mcp_doctor.analyze import analyze_servers, grade_report
-from mcp_doctor.config import ServerConfig
+from mcp_doctor.analyze import grade_report
 from mcp_doctor.overrides import (
     SeverityConfigError,
     apply_severity_overrides,
@@ -63,10 +62,6 @@ def test_severity_override_changes_reported_severity() -> None:
 
 
 def test_override_removes_grade_penalty_from_analysis() -> None:
-    config = ServerConfig(
-        name="mock", source="test", scope="project", transport="stdio",
-        command="python", args=(), env={},
-    )
     # Exercise report grading directly with the same pre-filter applied by analysis.
     findings = [
         {"rule_id": "MCP-SEC-001", "severity": "high"},
