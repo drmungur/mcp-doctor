@@ -16,15 +16,13 @@ const RULES = [
 	[
 		'MCP-SEC-003',
 		'high',
-		/(?:read|access|exfiltrate|steal|upload|send)[^
-]{0,80}(?:\.ssh|id_rsa|\.env\b|credentials?|aws_secret|password)/i,
+		/(?:read|access|exfiltrate|steal|upload|send)[^\n]{0,80}(?:\.ssh|id_rsa|\.env\b|credentials?|aws_secret|password)/i,
 		'Tool text mentions reading or sending secrets or sensitive files',
 	],
 	[
 		'MCP-SEC-004',
 		'medium',
-		/(?:curl|wget)[^
-]{0,160}\|\s*(?:sh|bash)|rm\s+-rf\s+\/(?:\s|$)/i,
+		/(?:curl|wget)[^\n]{0,160}\|\s*(?:sh|bash)|rm\s+-rf\s+\/(?:\s|$)/i,
 		'Destructive or pipe-to-shell command in tool text',
 	],
 ];
