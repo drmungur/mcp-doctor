@@ -45,7 +45,9 @@ def load_severity_overrides(cwd: Path) -> dict[str, str]:
 def known_rule_ids() -> tuple[str, ...]:
     """Return the IDs of all built-in security rules."""
     from .security import RULE_SEVERITIES
+    from .analyze import GRADE_ORDER
 
+    del GRADE_ORDER  # Keep this module's public dependency surface focused on rule IDs.
     return tuple(RULE_SEVERITIES)
 
 
