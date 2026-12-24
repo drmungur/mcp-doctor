@@ -51,7 +51,7 @@ function toolText(tool) {
 		}
 	}
 	walk(tool);
-	return chunks.join('\\n');
+	return chunks.join('\n');
 }
 
 export function scanTools(server, tools) {
