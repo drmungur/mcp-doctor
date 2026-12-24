@@ -41,8 +41,7 @@ _RULES: tuple[tuple[str, str, re.Pattern[str], str], ...] = (
         "MCP-SEC-003",
         "high",
         re.compile(
-            r"(?:read|access|exfiltrate|steal|upload|send)[^
-]{0,80}"
+            r"(?:read|access|exfiltrate|steal|upload|send)[^\n]{0,80}"
             r"(?:\.ssh|id_rsa|\.env\b|credentials?|aws_secret|password)",
             re.IGNORECASE,
         ),
@@ -52,8 +51,7 @@ _RULES: tuple[tuple[str, str, re.Pattern[str], str], ...] = (
         "MCP-SEC-004",
         "medium",
         re.compile(
-            r"(?:curl|wget)[^
-]{0,160}\|\s*(?:sh|bash)|rm\s+-rf\s+/(?:\s|$)", re.IGNORECASE
+            r"(?:curl|wget)[^\n]{0,160}\|\s*(?:sh|bash)|rm\s+-rf\s+/(?:\s|$)", re.IGNORECASE
         ),
         "Destructive or pipe-to-shell command in tool text",
     ),
@@ -82,8 +80,7 @@ def _tool_text(tool: dict[str, Any]) -> str:
                 walk(item)
 
     walk(tool)
-    return "
-".join(chunks)
+    return "\n".join(chunks)
 
 
 def scan_tools(server: str, tools: list[dict[str, Any]]) -> list[Finding]:
