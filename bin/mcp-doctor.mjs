@@ -4,7 +4,7 @@ import process from 'node:process';
 import path from 'node:path';
 import { analyzeServers, GRADE_ORDER, meetsGrade } from '../src/node/analyze.mjs';
 import { loadServers } from '../src/node/config.mjs';
-import { renderText } from '../src/node/render.mjs';
+import { renderText } from '../src/node/render.mjs';\nimport { loadSeverityOverrides } from '../src/node/overrides.mjs';
 
 const VERSION = '0.1.1';
 const USAGE = `Usage: mcp-doctor [scan] [options]
@@ -112,7 +112,7 @@ async function run(options) {
 		home,
 		allProjects: options.allProjects,
 	});
-	const report = await analyzeServers(loaded.servers, {
+	let severityOverrides;\n\ttry {\n\t\tseverityOverrides = loadSeverityOverrides(cwd);\n\t} catch (error) {\n\t\tfail(error && error.message ? error.message : String(error), 2);\n\t}\n\tconst report = await analyzeServers(loaded.servers, {
 		probe: !options.noProbe,
 		timeoutMs: options.timeoutMs,
 		warnings: loaded.warnings,
