@@ -132,7 +132,13 @@ def analyze_servers(
             for server in servers_by_name.values():
                 server["findings"].append(item)
 
-    overrides = severity_overrides or {}\n    if overrides:\n        findings = apply_severity_overrides(findings, overrides)\n        for server in servers:\n            server["findings"] = apply_severity_overrides(server["findings"], overrides)\n\n    overrides = severity_overrides or {}
+    overrides = severity_overrides or {}
+    if overrides:
+        findings = apply_severity_overrides(findings, overrides)
+        for server in servers:
+            server["findings"] = apply_severity_overrides(server["findings"], overrides)
+
+    overrides = severity_overrides or {}
     if overrides:
         findings = apply_severity_overrides(findings, overrides)
         for server in servers:
