@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from .config import ServerConfig
+from .overrides import apply_severity_overrides
 from .probe import ProbeResult, probe_server
 from .security import scan_tool_shadowing, scan_tools
-from .overrides import apply_severity_overrides
 from .tokens import tool_tokens
 
 GRADE_THRESHOLDS = ((90, "A"), (80, "B"), (70, "C"), (60, "D"), (0, "F"))
