@@ -1,17 +1,10 @@
 /** Load and apply local per-rule severity overrides. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { RULE_SEVERITIES } from './security.mjs';
 
 export const CONFIG_NAME = '.mcp-doctor.json';
 export const ALLOWED_SEVERITIES = new Set(['high', 'medium', 'low', 'off']);
-const RULE_IDS = new Set([
-	'MCP-SEC-001',
-	'MCP-SEC-002',
-	'MCP-SEC-003',
-	'MCP-SEC-004',
-	'MCP-SEC-005',
-	'MCP-SEC-006',
-]);
 
 export function loadSeverityOverrides(cwd) {
 	const file = path.join(cwd, CONFIG_NAME);
@@ -31,7 +24,9 @@ export function loadSeverityOverrides(cwd) {
 	}
 	const overrides = {};
 	for (const [ruleId, severity] of Object.entries(rules)) {
-		if (!RULE_IDS.has(ruleId)) throw new Error(`${file}: unknown rule ID ${JSON.stringify(ruleId)}`);
+		if (!Object.hasOwn(RULE_SEVERITIES, ruleId)) {
+			throw new Error(`${file}: unknown rule ID ${JSON.stringify(ruleId)}`);
+		}
 		if (typeof severity !== 'string' || !ALLOWED_SEVERITIES.has(severity)) {
 			throw new Error(
 				`${file}: invalid severity for ${ruleId}: ${JSON.stringify(severity)}; expected one of ${[...ALLOWED_SEVERITIES].sort().join(', ')}`,
