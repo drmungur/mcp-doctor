@@ -6,7 +6,8 @@ from typing import Any
 
 from .config import ServerConfig
 from .probe import ProbeResult, probe_server
-from .security import scan_tool_shadowing, scan_tools\nfrom .overrides import apply_severity_overrides
+from .security import scan_tool_shadowing, scan_tools
+from .overrides import apply_severity_overrides
 from .tokens import tool_tokens
 
 GRADE_THRESHOLDS = ((90, "A"), (80, "B"), (70, "C"), (60, "D"), (0, "F"))
@@ -101,6 +102,7 @@ def analyze_servers(
     timeout_ms: int = 3000,
     warnings: list[str] | None = None,
     files: list[str] | None = None,
+    severity_overrides: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Probe, measure and score all configured servers, returning a JSON-safe report."""
     servers = [_server_result(cfg, probe, timeout_ms) for cfg in configs]
@@ -130,7 +132,13 @@ def analyze_servers(
             for server in servers_by_name.values():
                 server["findings"].append(item)
 
-    overrides = severity_overrides or {}\n    if overrides:\n        findings = apply_severity_overrides(findings, overrides)\n        for server in servers:\n            server["findings"] = apply_severity_overrides(server["findings"], overrides)\n\n    total_tokens = sum(server["tokens"] or 0 for server in servers)
+    overrides = severity_overrides or {}\n    if overrides:\n        findings = apply_severity_overrides(findings, overrides)\n        for server in servers:\n            server["findings"] = apply_severity_overrides(server["findings"], overrides)\n\n    overrides = severity_overrides or {}
+    if overrides:
+        findings = apply_severity_overrides(findings, overrides)
+        for server in servers:
+            server["findings"] = apply_severity_overrides(server["findings"], overrides)
+
+    total_tokens = sum(server["tokens"] or 0 for server in servers)
     total_tools = sum(server["toolCount"] for server in servers)
     high = sum(1 for f in findings if f.get("severity") == "high")
     medium = sum(1 for f in findings if f.get("severity") == "medium")
