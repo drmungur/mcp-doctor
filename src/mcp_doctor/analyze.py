@@ -138,12 +138,6 @@ def analyze_servers(
         for server in servers:
             server["findings"] = apply_severity_overrides(server["findings"], overrides)
 
-    overrides = severity_overrides or {}
-    if overrides:
-        findings = apply_severity_overrides(findings, overrides)
-        for server in servers:
-            server["findings"] = apply_severity_overrides(server["findings"], overrides)
-
     total_tokens = sum(server["tokens"] or 0 for server in servers)
     total_tools = sum(server["toolCount"] for server in servers)
     high = sum(1 for f in findings if f.get("severity") == "high")
