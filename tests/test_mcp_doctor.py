@@ -379,9 +379,7 @@ def test_cli_applies_disabled_rules_before_report_grading(tmp_path: Path, capsys
 
     config = tmp_path / ".mcp.json"
     config.write_text(
-        json.dumps(
-            {"mcpServers": {"mock": {"command": sys.executable, "args": [str(MOCK)]}}}
-        ),
+        json.dumps({"mcpServers": {"mock": {"command": sys.executable, "args": [str(MOCK)]}}}),
         encoding="utf-8",
     )
     (tmp_path / ".mcp-doctor.json").write_text(
