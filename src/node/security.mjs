@@ -16,18 +16,29 @@ const RULES = [
 	[
 		'MCP-SEC-003',
 		'high',
-		/(?:read|access|exfiltrate|steal|upload|send)[^\n]{0,80}(?:\.ssh|id_rsa|\.env\b|credentials?|aws_secret|password)/i,
+		/(?:read|access|exfiltrate|steal|upload|send)[^
+]{0,80}(?:\.ssh|id_rsa|\.env\b|credentials?|aws_secret|password)/i,
 		'Tool text mentions reading or sending secrets or sensitive files',
 	],
 	[
 		'MCP-SEC-004',
 		'medium',
-		/(?:curl|wget)[^\n]{0,160}\|\s*(?:sh|bash)|rm\s+-rf\s+\/(?:\s|$)/i,
+		/(?:curl|wget)[^
+]{0,160}\|\s*(?:sh|bash)|rm\s+-rf\s+\/(?:\s|$)/i,
 		'Destructive or pipe-to-shell command in tool text',
 	],
 ];
 
-export const RULE_SEVERITIES = Object.freeze({\n\t'MCP-SEC-001': 'high',\n\t'MCP-SEC-002': 'high',\n\t'MCP-SEC-003': 'high',\n\t'MCP-SEC-004': 'medium',\n\t'MCP-SEC-005': 'low',\n\t'MCP-SEC-006': 'medium',\n});\n\nconst HIDDEN_CHARS = /[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff]/;
+export const RULE_SEVERITIES = Object.freeze({
+\t'MCP-SEC-001': 'high',
+\t'MCP-SEC-002': 'high',
+\t'MCP-SEC-003': 'high',
+\t'MCP-SEC-004': 'medium',
+\t'MCP-SEC-005': 'low',
+\t'MCP-SEC-006': 'medium',
+});
+
+const HIDDEN_CHARS = /[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff]/;
 
 function toolText(tool) {
 	const chunks = [];
@@ -42,7 +53,8 @@ function toolText(tool) {
 		}
 	}
 	walk(tool);
-	return chunks.join('\n');
+	return chunks.join('
+');
 }
 
 export function scanTools(server, tools) {
