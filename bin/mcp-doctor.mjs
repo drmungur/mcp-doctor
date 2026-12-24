@@ -28,8 +28,7 @@ Options:
 `;
 
 function fail(message, code = 2) {
-	process.stderr.write(`mcp-doctor: ${message}
-`);
+	process.stderr.write(`mcp-doctor: ${message}\n`);
 	process.exit(code);
 }
 
@@ -59,8 +58,7 @@ function parseArgs(argv) {
 			process.exit(0);
 		}
 		if (arg === '--version') {
-			process.stdout.write(VERSION + '
-');
+			process.stdout.write(VERSION + '\n');
 			process.exit(0);
 		}
 		if (arg === '--json') {
@@ -76,9 +74,7 @@ function parseArgs(argv) {
 			continue;
 		}
 		if (!arg.startsWith('-') && options.command === null) {
-			if (arg !== 'scan') fail(`unknown command: ${arg}
-
-${USAGE}`);
+			if (arg !== 'scan') fail(`unknown command: ${arg}\n\n${USAGE}`);
 			options.command = arg;
 			continue;
 		}
@@ -97,9 +93,7 @@ ${USAGE}`);
 			else options[key] = value;
 			continue;
 		}
-		fail(`unknown option: ${arg}
-
-${USAGE}`);
+		fail(`unknown option: ${arg}\n\n${USAGE}`);
 	}
 	if (!Number.isInteger(options.timeoutMs) || options.timeoutMs <= 0) {
 		fail('--timeout-ms must be a positive integer');
@@ -133,15 +127,12 @@ async function run(options) {
 		severityOverrides,
 	});
 	report.cwd = cwd;
-	if (options.json) process.stdout.write(JSON.stringify(report, null, 2) + '
-');
-	else process.stdout.write(renderText(report) + '
-');
+	if (options.json) process.stdout.write(JSON.stringify(report, null, 2) + '\n');
+	else process.stdout.write(renderText(report) + '\n');
 	if (options.minGrade) {
 		const grade = String(report.summary.grade);
 		if (!GRADE_ORDER.includes(grade) || !meetsGrade(grade, options.minGrade)) {
-			process.stderr.write(`mcp-doctor: grade ${grade} is below required ${options.minGrade}
-`);
+			process.stderr.write(`mcp-doctor: grade ${grade} is below required ${options.minGrade}\n`);
 			return 1;
 		}
 	}
